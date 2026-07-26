@@ -1,0 +1,11 @@
+from django.urls import path
+from . import views
+
+app_name = 'booking'
+
+urlpatterns = [
+    path('', views.room_list, name = 'room_list'),
+    path('rooms/<int:pk>/', views.room_detail, name = 'room_detail'),
+    path('booking/create/', views.create_booking(), name = 'create_booking'),
+    path('bookings/', views.booking_list, name = 'booking_list')
+]

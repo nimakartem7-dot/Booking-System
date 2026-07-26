@@ -1,6 +1,12 @@
+#from django.contrib.auth.models import AbstractUser
 from django.db import models
 
+#from config.settings import AUTH_USER_MODEL
+
 # Create your models here.
+# class MyUser(AbstractUser):
+#     pass
+
 class RoomType(models.Model):
     name = models.CharField(max_length = 100)
     description = models.TextField()
@@ -38,6 +44,13 @@ class Booking(models.Model):
         related_name = "bookings"
     )
 
+    # my_user = models.ForeignKey(
+    #     MyUser,
+    #     on_delete = models.SET_NULL,
+    #     null = True,
+    #     related_name = "my_users"
+    # )
+
     start_date = models.DateField()
     end_date = models.DateField()
     status = models.CharField(
@@ -47,5 +60,3 @@ class Booking(models.Model):
 
     def __str__(self):
         return f"{self.room.name}: {self.start_date} - {self.end_date}"
-
-
