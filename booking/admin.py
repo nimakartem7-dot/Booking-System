@@ -15,6 +15,6 @@ class RoomAdmin(admin.ModelAdmin):
 class BookingAdmin(admin.ModelAdmin):
     #TODO: user
     list_display = (
-        'id', 'room', 'start_date', 'end_date', 'status'
+        'id', 'room', "user", 'start_date', 'end_date', 'status'
     )
     list_filter = ('status',)
