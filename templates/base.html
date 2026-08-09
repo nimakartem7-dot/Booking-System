@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{% block title %}Room Booking{% endblock %}</title>
+
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                font-family: Arial, Helvetica, sans-serif;
+                background: #f4f6f8;
+                color: #222;
+            }
+
+            nav {
+                background: #1f2937;
+                padding: 16px 30px;
+            }
+
+            nav a {
+                color: white;
+                text-decoration: none;
+                margin-right: 25px;
+                font-weight: bold;
+            }
+
+            nav a:hover {
+                color: #60a5fa;
+            }
+
+            .container {
+                width: 90%;
+                max-width: 1100px;
+                margin: 40px auto;
+            }
+
+            h1 {
+                margin-bottom: 25px;
+            }
+
+            .rooms {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 20px;
+            }
+
+            .card {
+                background: white;
+                border-radius: 10px;
+                padding: 25px;
+                box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            }
+
+            .card h2 {
+                margin-top: 0;
+            }
+
+            .price {
+                font-size: 20px;
+                font-weight: bold;
+                color: #2563eb;
+            }
+
+            .button {
+                display: inline-block;
+                padding: 10px 18px;
+                margin-top: 15px;
+                background: #2563eb;
+                color: white;
+                text-decoration: none;
+                border: none;
+                border-radius: 6px;
+                cursor: pointer;
+            }
+
+            .button:hover {
+                background: #1d4ed8;
+            }
+
+            .secondary-button {
+                background: #6b7280;
+            }
+
+            .secondary-button:hover {
+                background: #4b5563;
+            }
+
+            form p {
+                margin-bottom: 18px;
+            }
+
+            form label {
+                display: block;
+                font-weight: bold;
+                margin-bottom: 6px;
+            }
+
+            form input,
+            form select,
+            form textarea {
+                width: 100%;
+                padding: 10px;
+                border: 1px solid #d1d5db;
+                border-radius: 6px;
+                font-size: 15px;
+            }
+
+            .booking {
+                background: white;
+                padding: 20px;
+                margin-bottom: 15px;
+                border-radius: 10px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            }
+
+            .status {
+                display: inline-block;
+                padding: 5px 10px;
+                border-radius: 20px;
+                background: #e5e7eb;
+                font-size: 13px;
+                font-weight: bold;
+            }
+
+            .error {
+                color: #dc2626;
+            }
+        </style>
+    </head>
+    <body>
+        <nav>
+            <a href="{% url 'booking:room_list' %}"> Rooms </a>
+            <a href="{% url 'booking:booking_list' %}"> My Bookings </a>
+        </nav>
+        <div class="container">
+            {% block content %}
+            {% endblock %}
+        </div>
+    </body>
+</html>

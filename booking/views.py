@@ -18,10 +18,10 @@ def create_booking(request):
         form = BookingForm(request.POST)
 
         if form.is_valid():
-            booking = form.save
+            booking = form.save()
             #booking.user = request.user
             booking.save()
-            return redirect("booking_list")
+            return redirect("booking:booking_list")
 
     else:
         form = BookingForm()

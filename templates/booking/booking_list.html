@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}My Bookings{% endblock %}
+{% block content %}
+
+<h1>Bookings</h1>
+
+{% if bookings %}
+    {% for booking in bookings %}
+        <div class="booking">
+            <h2>{{ booking.room.name }}</h2>
+            <p> <strong>From:</strong> {{ booking.start_date }} </p>
+            <p> <strong>To:</strong> {{ booking.end_date }} </p>
+
+            <p> <strong>Status:</strong>
+                <span class="status"> {{ booking.get_status_display }}</span>
+            </p>
+        </div>
+    {% endfor %}
+{% else %}
+    <p> You don't have any bookings yet. </p>
+
+    <a href="{% url 'booking:room_list' %}" class="button"> Browse Rooms </a>
+{% endif %}
+
+{% endblock %}
