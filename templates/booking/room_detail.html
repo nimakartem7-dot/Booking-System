@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}{{ room.name }}{% endblock %}
+{% block content %}
+
+<h1>{{ room.name }}</h1>
+<div class="card">
+    {% if room.room_type %}
+        <p> <strong>Room Type:</strong> {{ room.room_type.name }} </p>
+    {% endif %}
+
+    <p> {{ room.description }} </p>
+    <p> <strong>Capacity:</strong> {{ room.capacity }} people </p>
+    <p class="price"> £{{ room.price }} / night </p>
+
+    {% if room.is_available %}
+        <a class="button" href="{% url 'booking:create_booking' %}"> Book This Room </a>
+    {% else %}
+        <p> This room is currently unavailable.</p>
+    {% endif %}
+
+    <br>
+
+    <a class="button secondary-button" href="{% url 'booking:room_list' %}"> Back to Rooms </a>
+</div>
+
+{% endblock %}

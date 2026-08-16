@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Create Booking{% endblock %}
+{% block content %}
+
+<h1>Create Booking</h1>
+
+<div class="card">
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="button"> Create Booking </button>
+        <a href="{% url 'booking:room_list' %}" class="button secondary-button"> Cancel</a>
+    </form>
+</div>
+
+{% endblock %}
